@@ -243,7 +243,11 @@ function tick(now) {
       if(progress===1) generating = false
     }
     if(!drag) {
-      yaw += (speed+([galaxy,temple,whale,leaf].includes(scenes[shape][1]) ? .004*cos(now/3500) : .006))*dt/33
+      const model = scenes[shape][1]
+      let rotation = .006
+      if(model === leaf || model === temple) rotation = .005*cos(now/2800)
+      else if(model === galaxy || model === whale) rotation = .004*cos(now/3500)
+      yaw += (speed + rotation)*dt/33
       speed *= .93
     }
     draw()
